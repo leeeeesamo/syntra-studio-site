@@ -24,13 +24,13 @@ export default function ProblemSection() {
         >
           <motion.p
             variants={fadeInUp}
-            className="text-lg text-slate-300 leading-relaxed mb-6"
+            className="text-base md:text-[1.0625rem] text-slate-300 leading-relaxed mb-6"
           >
             Many service-based businesses outgrow the tools and processes they started with. The website stops reflecting what you actually offer, manual work piles up, and important details get lost between emails, spreadsheets, and sticky notes. Over time, this creates friction that slows everything down.
           </motion.p>
           <motion.p
             variants={fadeInUp}
-            className="text-lg text-slate-300 leading-relaxed"
+            className="text-base md:text-[1.0625rem] text-slate-300 leading-relaxed"
           >
             Syntra exists to bring structure, clarity, and reliability back to how your business runs — starting with the technology you depend on every day.
           </motion.p>

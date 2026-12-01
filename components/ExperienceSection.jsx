@@ -25,7 +25,7 @@ const highlights = [
 
 export default function ExperienceSection() {
   return (
-    <section className="section relative overflow-hidden bg-gradient-to-b from-slate-900 to-[#0B1020]">
+    <section className="section section-alt relative overflow-hidden">
       <div className="container">
         <SectionHeader title="Built on real-world experience" />
 
@@ -37,7 +37,7 @@ export default function ExperienceSection() {
           variants={staggerContainer}
         >
           <motion.p
-            className="text-lg text-slate-300 leading-relaxed"
+            className="text-base md:text-[1.0625rem] text-slate-300 leading-relaxed"
             variants={fadeInUp}
           >
             Syntra Digital Solutions didn&rsquo;t start in a design studio — it grew out of years working

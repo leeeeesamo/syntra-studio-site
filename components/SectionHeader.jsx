@@ -36,7 +36,7 @@ export default function SectionHeader({
       )}
       
       <motion.h2 
-        className="text-3xl sm:text-4xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100/90 mb-6"
+        className="text-2xl sm:text-3xl font-semibold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100/90 mb-6"
         variants={fadeInUp}
       >
         {title}
@@ -44,7 +44,7 @@ export default function SectionHeader({
       
       {description && (
         <motion.p 
-          className="text-lg text-slate-400"
+          className="text-base md:text-[1.0625rem] text-slate-400"
           variants={fadeInUp}
         >
           {description}

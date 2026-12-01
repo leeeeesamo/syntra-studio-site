@@ -150,7 +150,7 @@ const PricingCard = ({ plan, index }) => {
     >
       {plan.popular && (
         <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-500 text-white text-xs font-medium">
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-medium">
             Most Popular
           </div>
         </div>
@@ -174,11 +174,11 @@ const PricingCard = ({ plan, index }) => {
         )}>
           {/* Header */}
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-white mb-2">{plan.name}</h3>
+            <h3 className="text-xl font-semibold text-white mb-2">{plan.name}</h3>
             <p className="text-slate-400 text-sm mb-4">{plan.description}</p>
             
             <div className="flex items-baseline justify-center gap-1">
-              <span className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight">{plan.price}</span>
+              <span className="text-3xl font-semibold text-white">{plan.price}</span>
               <span className="text-slate-400 text-sm">{plan.period}</span>
             </div>
           </div>
@@ -196,7 +196,7 @@ const PricingCard = ({ plan, index }) => {
               {plan.notIncluded.map((feature, i) => (
                 <li key={i} className="flex items-start gap-3 opacity-50">
                   <div className="h-5 w-5 rounded-full border border-slate-600 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-500 text-sm">{feature}</span>
+                  <span className="text-slate-400 text-sm">{feature}</span>
                 </li>
               ))}
             </ul>
@@ -207,7 +207,7 @@ const PricingCard = ({ plan, index }) => {
             <a
               href="/contact/"
               className={cn(
-                "w-full inline-flex items-center justify-center rounded-full font-medium text-sm px-6 py-3 transition-all duration-300",
+                "w-full inline-flex items-center justify-center rounded-full font-semibold text-sm px-6 py-3 transition-all duration-300",
                 plan.popular 
                   ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5" 
                   : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
@@ -229,14 +229,16 @@ export default function PricingClient() {
       <main className="overflow-hidden">
       {/* Hero Section */}
       <MiniHero
-        variant="neon-top-bottom"
+        variant="network"
         title="Simple, transparent pricing — built around your business."
+        accent="built around your business."
+        breakBefore="built around your business."
         subtitle="From professional websites and dependable maintenance to custom systems and integrations, Syntra Digital Solutions offers practical solutions tailored to your goals and project requirements."
         position="center 70%"
       />
 
       {/* Website Design & Development */}
-      <section className="py-16 md:py-20 relative overflow-hidden">
+      <section className="section relative overflow-hidden">
         <div className="container">
           <SectionHeader
             kicker="WEBSITES"
@@ -262,7 +264,7 @@ export default function PricingClient() {
       </section>
 
       {/* Website Maintenance & Support */}
-      <section className="py-16 md:py-20 relative overflow-hidden bg-gradient-to-b from-[#0B1020] to-slate-900">
+      <section className="section section-alt relative overflow-hidden">
         <div className="container">
           <SectionHeader
             kicker="MAINTENANCE"
@@ -278,7 +280,7 @@ export default function PricingClient() {
           >
             <PricingCard plan={carePlan} index={0} />
             <div className="hidden md:flex flex-col justify-center rounded-2xl border border-white/10 bg-[var(--syntra-surface)] p-6 sm:p-8 backdrop-blur-sm">
-              <h3 className="text-xl font-bold text-white mb-3">What's not included</h3>
+              <h3 className="text-xl font-semibold text-white mb-3">What's not included</h3>
               <ul className="space-y-2 text-sm text-slate-400">
                 <li>• New pages or major content updates</li>
                 <li>• Redesigns and custom integrations</li>
@@ -294,7 +296,7 @@ export default function PricingClient() {
       </section>
 
       {/* Business Systems & Technical Solutions */}
-      <section className="py-16 md:py-20 relative overflow-hidden">
+      <section className="section relative overflow-hidden">
         <div className="container">
           <SectionHeader
             kicker="SYSTEMS"
@@ -319,7 +321,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 relative overflow-hidden bg-gradient-to-b from-[#0B1020] to-slate-900">
+      <section className="section section-alt relative overflow-hidden">
         <div className="container">
           <SectionHeader
             title="Pricing transparency"
@@ -337,7 +339,7 @@ export default function PricingClient() {
 
 
       {/* CTA Section */}
-      <section className="relative py-16 md:py-20 overflow-hidden bg-gradient-to-b from-[#0B1020] to-slate-900">
+      <section className="section relative overflow-hidden bg-gradient-to-b from-slate-950 to-slate-900 section-line">
         <div className="container">
           <SectionHeader
             kicker="GET STARTED"

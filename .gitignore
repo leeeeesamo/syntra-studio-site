@@ -38,3 +38,8 @@ tree-site.txt
 
 # Archive folder (ignored for now)
 _archived/
+
+# Development artifacts (screenshots, raw captures, stray files)
+/screenshots/
+/client-shots-raw/
+/nul

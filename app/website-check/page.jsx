@@ -5,6 +5,8 @@ import Link from 'next/link';
 import {
   formWrapperClass,
   inputClass,
+  labelClass,
+  fieldWrapClass,
   statusClass,
   submitButtonClass,
   fieldGridClass,
@@ -176,7 +178,7 @@ export default function WebsiteCheckPage() {
     <div className="overflow-hidden">
       {/* ======================== HERO ======================== */}
       <MiniHero
-        variant="blue-waves"
+        variant="network"
         badge={
           <>
             <IconSearch />
@@ -184,21 +186,22 @@ export default function WebsiteCheckPage() {
           </>
         }
         title="Free Website Review to Help You Get More Calls, Leads, and Customers"
+        accent="Get More Calls, Leads, and Customers"
         subtitle="I’ll record a short personalized video showing what I’d improve on your site so it’s easier for visitors to take action."
         position="center 60%"
       >
         <button
           onClick={scrollToForm}
-          className="btn-primary text-lg px-8 py-4 shadow-xl shadow-blue-500/20 hover:shadow-blue-500/30 transition-shadow"
+          className="btn-primary px-8 py-4 shadow-xl shadow-blue-500/20 hover:shadow-blue-500/30 transition-shadow"
         >
           Request Your Free Review
         </button>
       </MiniHero>
 
       {/* ======================== PROBLEM ======================== */}
-      <section className="py-14 md:py-20">
+      <section className="py-14 md:py-20 section-line">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-10 text-center">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-10 text-center">
             Most Websites Are Close — But Missing a Few Key Things
           </h2>
 
@@ -208,23 +211,23 @@ export default function WebsiteCheckPage() {
               'Slow mobile load times that cause people to leave before the page finishes',
               'Confusing or cluttered layouts that bury the most important information',
             ].map((item, i) => (
-              <div key={i} className="flex items-start gap-3 bg-black/20 border border-[var(--syntra-border-soft)] rounded-xl p-4">
+              <div key={i} className="flex items-start gap-3 bg-slate-900/50 border border-slate-700/60 rounded-xl p-4">
                 <IconAlert />
-                <p className="text-slate-300 text-base sm:text-lg leading-relaxed">{item}</p>
+                <p className="text-slate-300 text-base leading-relaxed">{item}</p>
               </div>
             ))}
           </div>
 
-          <p className="text-center text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-center text-slate-400 text-base md:text-[1.0625rem] max-w-2xl mx-auto leading-relaxed">
             Small changes in these areas can make a big difference in whether someone actually reaches out.
           </p>
         </div>
       </section>
 
       {/* ======================== OFFER ======================== */}
-      <section className="py-14 md:py-20 border-t border-slate-800/50">
+      <section className="section-alt py-14 md:py-20 section-line">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-12 text-center">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-12 text-center">
             What You&rsquo;ll Get
           </h2>
 
@@ -248,7 +251,7 @@ export default function WebsiteCheckPage() {
             ].map((card, i) => (
               <div
                 key={i}
-                className="bg-black/20 border border-[var(--syntra-border-soft)] rounded-2xl p-6 sm:p-8 text-center"
+                className="bg-slate-900/50 border border-slate-700/60 rounded-2xl p-6 sm:p-8 text-center"
               >
                 <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 mb-5">
                   {card.icon}
@@ -259,19 +262,19 @@ export default function WebsiteCheckPage() {
             ))}
           </div>
 
-          <p className="text-center text-blue-300 font-medium mt-10 text-lg">
+          <p className="text-center text-blue-300 font-medium mt-10 text-base md:text-[1.0625rem]">
             No cost. No pressure. Just useful insight.
           </p>
         </div>
       </section>
 
       {/* ======================== WHAT I'LL REVIEW ======================== */}
-      <section className="py-14 md:py-20 border-t border-slate-800/50">
+      <section className="py-14 md:py-20 section-line">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 text-center">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4 text-center">
             What I&rsquo;ll Cover in Your Review
           </h2>
-          <p className="text-slate-400 text-base sm:text-lg text-center mb-10 max-w-2xl mx-auto">
+          <p className="text-slate-400 text-base md:text-[1.0625rem] text-center mb-10 max-w-2xl mx-auto">
             Every review is tailored to your site. Here&rsquo;s what I typically look at:
           </p>
 
@@ -283,7 +286,7 @@ export default function WebsiteCheckPage() {
               'Layout and clarity — is the most important information easy to find?',
               'Quick SEO check — are the basics in place so people can find you on Google?',
             ].map((item, i) => (
-              <div key={i} className="flex items-start gap-3 bg-black/20 border border-[var(--syntra-border-soft)] rounded-xl p-4">
+              <div key={i} className="flex items-start gap-3 bg-slate-900/50 border border-slate-700/60 rounded-xl p-4">
                 <IconCheck />
                 <p className="text-slate-300 text-base leading-relaxed">{item}</p>
               </div>
@@ -293,13 +296,13 @@ export default function WebsiteCheckPage() {
       </section>
 
       {/* ======================== FORM / CTA ======================== */}
-      <section id="review-form" className="py-14 md:py-20 border-t border-slate-800/50 scroll-mt-24">
+      <section id="review-form" className="section-alt py-14 md:py-20 section-line scroll-mt-24">
         <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4">
               Request Your Free Website Review
             </h2>
-            <p className="text-slate-400 text-base sm:text-lg">
+            <p className="text-slate-400 text-base md:text-[1.0625rem]">
               Fill out the form below and I&rsquo;ll send you a personalized video review.
             </p>
           </div>
@@ -316,21 +319,50 @@ export default function WebsiteCheckPage() {
             )}
 
             <div className={fieldGridClass}>
+              <div className={fieldWrapClass}>
+                <label htmlFor="review-name" className={labelClass}>
+                  Your name <span className="text-blue-400" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="review-name"
+                  type="text"
+                  name="name"
+                  placeholder="Your name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
+                  className={inputClass}
+                />
+              </div>
+              <div className={fieldWrapClass}>
+                <label htmlFor="review-business" className={labelClass}>
+                  Business name <span className="text-blue-400" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="review-business"
+                  type="text"
+                  name="businessName"
+                  placeholder="Business name"
+                  value={formData.businessName}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            <div className={fieldWrapClass}>
+              <label htmlFor="review-email" className={labelClass}>
+                Email address <span className="text-blue-400" aria-hidden="true">*</span>
+              </label>
               <input
-                type="text"
-                name="name"
-                placeholder="Your name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-                className={inputClass}
-              />
-              <input
-                type="text"
-                name="businessName"
-                placeholder="Business name"
-                value={formData.businessName}
+                id="review-email"
+                type="email"
+                name="email"
+                placeholder="Email address"
+                value={formData.email}
                 onChange={handleChange}
                 required
                 disabled={isSubmitting}
@@ -338,37 +370,38 @@ export default function WebsiteCheckPage() {
               />
             </div>
 
-            <input
-              type="email"
-              name="email"
-              placeholder="Email address"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              disabled={isSubmitting}
-              className={inputClass}
-            />
+            <div className={fieldWrapClass}>
+              <label htmlFor="review-website" className={labelClass}>
+                Website URL <span className="text-blue-400" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="review-website"
+                type="text"
+                name="website"
+                placeholder="Website URL (e.g. yoursite.com)"
+                value={formData.website}
+                onChange={handleChange}
+                required
+                disabled={isSubmitting}
+                className={inputClass}
+              />
+            </div>
 
-            <input
-              type="text"
-              name="website"
-              placeholder="Website URL (e.g. yoursite.com)"
-              value={formData.website}
-              onChange={handleChange}
-              required
-              disabled={isSubmitting}
-              className={inputClass}
-            />
-
-            <textarea
-              name="feedback"
-              rows="3"
-              placeholder="What would you like feedback on? (optional)"
-              value={formData.feedback}
-              onChange={handleChange}
-              disabled={isSubmitting}
-              className={inputClass}
-            />
+            <div className={fieldWrapClass}>
+              <label htmlFor="review-feedback" className={labelClass}>
+                What would you like feedback on? <span className="text-slate-500">(optional)</span>
+              </label>
+              <textarea
+                id="review-feedback"
+                name="feedback"
+                rows="3"
+                placeholder="What would you like feedback on?"
+                value={formData.feedback}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className={inputClass}
+              />
+            </div>
 
             {/* Honeypot field - hidden from users */}
             <input
@@ -400,25 +433,25 @@ export default function WebsiteCheckPage() {
             </button>
           </form>
 
-          <p className="text-center text-slate-500 text-sm mt-5">
+          <p className="text-center text-slate-400 text-sm mt-5">
             I&rsquo;ll review your site and send your video within 1–2 business days.
           </p>
         </div>
       </section>
 
       {/* ======================== ABOUT ======================== */}
-      <section className="py-14 md:py-20 border-t border-slate-800/50">
+      <section className="py-14 md:py-20 section-line">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 bg-black/20 border border-[var(--syntra-border-soft)] rounded-2xl p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 bg-slate-900/50 border border-slate-700/60 rounded-2xl p-6 sm:p-8">
             <div className="shrink-0 w-14 h-14 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
               <IconUser />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-white mb-3">About Syntra Digital Solutions</h2>
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-3">
+              <h2 className="text-xl font-semibold text-white mb-3">About Syntra Digital Solutions</h2>
+              <p className="text-slate-300 text-base leading-relaxed mb-3">
                 I&rsquo;m the founder of Syntra Digital Solutions, where I help small and local businesses get more from their websites. Most sites are closer than you think — they just need a few targeted adjustments to convert more visitors into real inquiries.
               </p>
-              <p className="text-slate-400 text-sm sm:text-base leading-relaxed mb-4">
+              <p className="text-slate-400 text-sm leading-relaxed mb-4">
                 I&rsquo;ve worked with service businesses across multiple industries to improve clarity, speed, and lead flow. Every recommendation I make is practical, specific, and focused on results.
               </p>
               <Link
@@ -433,12 +466,12 @@ export default function WebsiteCheckPage() {
       </section>
 
       {/* ======================== FINAL CTA ======================== */}
-      <section className="py-14 md:py-20 border-t border-slate-800/50">
+      <section className="py-14 md:py-20 section-line">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4">
             Ready to See What&rsquo;s Holding Your Site Back?
           </h2>
-          <p className="text-slate-400 mb-8 text-base sm:text-lg">
+          <p className="text-slate-400 mb-8 text-base md:text-[1.0625rem]">
             It only takes 30 seconds to request your free review.
           </p>
           <button

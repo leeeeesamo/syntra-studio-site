@@ -22,14 +22,14 @@ export default function FinalCTASection() {
             viewport={{ once: true, margin: "-100px" }}
           >
             <motion.h2
-              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100 mb-6"
+              className="text-2xl sm:text-3xl font-semibold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100 mb-6"
               variants={fadeInUp}
             >
               Ready to build something that works?
             </motion.h2>
 
             <motion.p
-              className="text-xl text-slate-400 max-w-2xl mx-auto mb-12"
+              className="text-base md:text-[1.0625rem] text-slate-400 max-w-2xl mx-auto mb-12"
               variants={fadeInUp}
             >
               Tell us about your business and get clarity on what's working, what could improve, and where to start.

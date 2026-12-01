@@ -23,18 +23,20 @@ export default function AboutPage() {
       <main className="overflow-hidden">
         {/* Hero */}
         <MiniHero
-          variant="neon-middle"
+          variant="network"
           title="Built with experience. Designed to last."
+          accent="Designed to last."
+          breakBefore="Designed to last."
           subtitle="We help service companies build websites and tools that make day-to-day work easier — backed by real technical and operations experience."
         />
 
         {/* What we do */}
         <section className="py-14 md:py-20 border-t border-slate-800/50">
-          <div className="max-w-[44rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
+          <div className="max-w-[44rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-6">
               What we do
             </h2>
-            <div className="space-y-5 text-slate-300 text-base sm:text-lg leading-relaxed">
+            <div className="space-y-5 text-slate-300 text-base leading-relaxed">
               <p>
                 We design and build websites, internal tools, and digital workflows for
                 service-based businesses — contractors, consultants, professional firms,
@@ -54,12 +56,12 @@ export default function AboutPage() {
         </section>
 
         {/* Why it exists */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-[#0B1020] to-slate-900 border-t border-slate-800/50">
+        <section className="py-14 md:py-20 section-alt border-t border-slate-800/50">
           <div className="max-w-[44rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-6">
               Why Syntra exists
             </h2>
-            <div className="space-y-5 text-slate-300 text-base sm:text-lg leading-relaxed">
+            <div className="space-y-5 text-slate-300 text-base leading-relaxed">
               <p>
                 Too many small businesses get stuck with websites thrown together quickly,
                 tools that don&rsquo;t connect, and processes held together by email and
@@ -77,11 +79,11 @@ export default function AboutPage() {
 
         {/* Who we are */}
         <section className="py-14 md:py-20 border-t border-slate-800/50">
-          <div className="max-w-[44rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
+          <div className="max-w-[44rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-6">
               Who we are
             </h2>
-            <div className="space-y-5 text-slate-300 text-base sm:text-lg leading-relaxed">
+            <div className="space-y-5 text-slate-300 text-base leading-relaxed">
               <p>
                 Syntra Digital Solutions is led by someone with hands-on experience in IT infrastructure,
                 technical operations, and workflow design — not just web development. That
@@ -100,9 +102,9 @@ export default function AboutPage() {
         </section>
 
         {/* Why businesses choose us */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-[#0B1020] to-slate-900 border-t border-slate-800/50">
+        <section className="py-14 md:py-20 section-alt border-t border-slate-800/50">
           <div className="max-w-[44rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-10">
               Why businesses choose us
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -126,10 +128,10 @@ export default function AboutPage() {
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="bg-slate-900/40 border border-slate-800/70 rounded-xl p-6"
+                  className="bg-slate-900/60 border border-slate-700/60 rounded-xl p-6"
                 >
                   <h3 className="text-white font-semibold mb-2">{item.title}</h3>
-                  <p className="text-slate-400 text-sm sm:text-base leading-relaxed">{item.desc}</p>
+                  <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -138,27 +140,27 @@ export default function AboutPage() {
 
         {/* What we value */}
         <section className="py-14 md:py-20 border-t border-slate-800/50">
-          <div className="max-w-[44rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8">
+          <div className="max-w-[44rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-10">
               What we value
             </h2>
-            <div className="space-y-6 text-slate-300 text-base sm:text-lg leading-relaxed">
-              <div>
-                <h3 className="text-white font-semibold mb-1">Clarity over complexity</h3>
+            <div className="space-y-8 text-slate-300 text-base leading-relaxed">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4 border-b border-slate-800/50 pb-8">
+                <h3 className="text-white font-semibold mb-1 sm:w-56 flex-shrink-0">Clarity over complexity</h3>
                 <p>
                   Clean code, clear communication, and straightforward solutions
                   you can maintain and grow with.
                 </p>
               </div>
-              <div>
-                <h3 className="text-white font-semibold mb-1">Reliability over novelty</h3>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4 border-b border-slate-800/50 pb-8">
+                <h3 className="text-white font-semibold mb-1 sm:w-56 flex-shrink-0">Reliability over novelty</h3>
                 <p>
                   Proven tools and frameworks that deliver stability — not
                   trends that need replacing in a year.
                 </p>
               </div>
-              <div>
-                <h3 className="text-white font-semibold mb-1">Honesty over hype</h3>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
+                <h3 className="text-white font-semibold mb-1 sm:w-56 flex-shrink-0">Honesty over hype</h3>
                 <p>
                   We&rsquo;d rather build trust through transparency than
                   overpromise and underdeliver.
@@ -169,7 +171,7 @@ export default function AboutPage() {
         </section>
 
         {/* Client feedback */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-[#0B1020] to-slate-900 border-t border-slate-800/50">
+        <section className="py-14 md:py-20 section-alt border-t border-slate-800/50">
           <div className="max-w-[44rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <p className="text-xs sm:text-sm uppercase tracking-wider text-blue-300 mb-8">
               Client feedback
@@ -188,10 +190,10 @@ export default function AboutPage() {
         {/* CTA */}
         <section className="py-14 md:py-20 border-t border-slate-800/50">
           <div className="max-w-[44rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4">
               Let&rsquo;s see if this is a good fit.
             </h2>
-            <p className="text-slate-400 text-base sm:text-lg mb-10">
+            <p className="text-slate-400 text-base md:text-[1.0625rem] mb-10">
               Start with a quick conversation — no commitment, no pressure.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

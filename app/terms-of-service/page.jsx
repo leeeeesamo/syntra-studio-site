@@ -1,20 +1,10 @@
-import Link from "next/link";
-import MiniHero from "@/components/MiniHero";
+import LegalDocument from "@/components/LegalDocument";
 
 export const metadata = {
   alternates: {
     canonical: "https://syntradigitalsolutions.us/terms-of-service/",
   },
 };
-
-function IconTerms() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-      <path d="M8 4h8l4 4v12a1 1 0 0 1-1 1H8a4 4 0 0 1-4-4V5a1 1 0 0 1 1-1h3Z" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M12 9h4M10 13h6M10 17h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 const sections = [
   {
@@ -129,55 +119,18 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <main className="legal-page">
-      <MiniHero
-        variant="neon-top-bottom"
-        compact
-        badge="Service Terms"
-        title="Terms of Service"
-        subtitle="The general terms that apply to use of this website and to working with Syntra Digital Solutions."
-        position="center 75%"
-      />
-
-      <section className="legal-shell">
-        <div className="legal-layout">
-          <aside className="legal-sidebar">
-            <div className="legal-sidebar-title">On this page</div>
-            <nav className="legal-sidebar-nav">
-              {sections.map((section) => (
-                <a key={section.id} href={`#${section.id}`} className="legal-sidebar-link">
-                  {section.title}
-                </a>
-              ))}
-            </nav>
-          </aside>
-
-          <div className="legal-main">
-            {sections.map((section) => (
-              <article key={section.id} id={section.id} className="legal-card">
-                <div className="legal-icon-row">
-                  <div className="legal-icon"><IconTerms /></div>
-                  <h2>{section.title}</h2>
-                </div>
-                {section.content}
-              </article>
-            ))}
-
-            <div className="legal-cta">
-              <h3>Before starting a project</h3>
-              <p>
-                If you want, these site-wide terms can be paired with a client-specific proposal or agreement
-                for scope, pricing, milestones, and deliverables.
-              </p>
-              <div className="legal-actions">
-                <Link href="/contact" className="btn-primary">Start a Conversation</Link>
-                <Link href="/policies" className="btn-outline">Company Policies</Link>
-              </div>
-              <div className="legal-last-updated">Last updated: April 2026</div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    <LegalDocument
+      badge="Service Terms"
+      title="Terms of Service"
+      subtitle="The general terms that apply to use of this website and to working with Syntra Digital Solutions."
+      sections={sections}
+      lastUpdated="Last updated: April 2026"
+      cta={{
+        heading: "Before starting a project",
+        text: "If you want, these site-wide terms can be paired with a client-specific proposal or agreement for scope, pricing, milestones, and deliverables.",
+        primary: { href: "/contact", label: "Start a Conversation" },
+        secondary: { href: "/policies", label: "Company Policies" },
+      }}
+    />
   );
 }

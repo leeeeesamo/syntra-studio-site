@@ -85,10 +85,10 @@ const ServiceCard = ({ service, index }) => {
               </div>
               
               <div className="flex-1">
-                <h3 className="text-xl font-medium text-white mb-3 group-hover:text-blue-400 transition-colors">
+                <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-blue-400 transition-colors">
                   {service.title}
                 </h3>
-                <p className="text-slate-300 leading-relaxed mb-6 font-medium">
+                <p className="text-slate-300 leading-relaxed mb-6">
                   {service.body}
                 </p>
               </div>
@@ -110,7 +110,7 @@ const ServiceCard = ({ service, index }) => {
 
 export default function ServicesSection() {
   return (
-    <section className="section relative overflow-hidden bg-gradient-to-b from-[#0B1020] via-[#0B1020] to-slate-900">
+    <section className="section section-alt relative overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-5 [mask-image:linear-gradient(180deg,white,transparent)]" />

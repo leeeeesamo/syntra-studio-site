@@ -67,8 +67,8 @@ module.exports = {
       
       // Typography
       fontFamily: {
-        sans: ['var(--font-inter)', 'Inter var', ...defaultTheme.fontFamily.sans],
-        display: ['var(--font-inter)', 'Cal Sans', 'Inter var', ...defaultTheme.fontFamily.sans],
+        sans: ['Manrope', 'Manrope Fallback', ...defaultTheme.fontFamily.sans],
+        display: ['Manrope', 'Manrope Fallback', ...defaultTheme.fontFamily.sans],
         mono: ['JetBrains Mono', ...defaultTheme.fontFamily.mono],
       },
       

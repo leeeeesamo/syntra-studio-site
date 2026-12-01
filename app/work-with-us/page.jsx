@@ -111,29 +111,6 @@ const expectedResults = [
   "A stronger online presence that supports long-term growth",
 ];
 
-const faqs = [
-  {
-    q: "How long does a typical project take?",
-    a: "Most website builds take 4\u20138 weeks depending on scope. A Systems & Operations Assessment is usually completed in 1\u20132 weeks. We\u2019ll give you a realistic timeline before work begins.",
-  },
-  {
-    q: "Do I need to know exactly what I want before starting?",
-    a: "Not at all. That\u2019s what the initial review is for. We help you figure out what makes sense for your business before anything gets built.",
-  },
-  {
-    q: "What if I already have a website?",
-    a: "We can work with what you have. Whether it\u2019s a redesign, a rebuild, or targeted improvements — we\u2019ll recommend the best path based on your current setup.",
-  },
-  {
-    q: "How much does it cost?",
-    a: "Professional websites start at $2,500, and advanced websites with integrations start at $3,500. Website care plans start at $175/month. Custom backend systems start at $3,000, with assessments and ongoing support quoted individually. Final pricing is based on your specific needs.",
-  },
-  {
-    q: "What makes Syntra Digital Solutions different from other agencies?",
-    a: "We combine real IT and operations experience with web development. We focus on practical results — not flashy presentations. And we only build what your business actually needs.",
-  },
-];
-
 export default function WorkWithUsPage() {
   return (
     <PageContainer>
@@ -145,8 +122,10 @@ export default function WorkWithUsPage() {
 
         {/* Hero */}
         <MiniHero
-          variant="neon-waves"
+          variant="network"
           title="Improve your website and systems — with a team that gets it"
+          accent="a team that gets it"
+          breakBefore="with a team that gets it"
           subtitle="Syntra Digital Solutions partners with service businesses to build websites that bring in customers, streamline tools that reduce manual work, and create systems that run reliably — so you can focus on what you do best."
           position="center 50%"
         >
@@ -162,12 +141,12 @@ export default function WorkWithUsPage() {
         </MiniHero>
 
         {/* Who is this for */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-[#0B1020] to-slate-900 border-t border-slate-800/50">
+        <section className="py-14 md:py-20 section-alt border-t border-slate-800/50">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 text-center">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4 text-center">
               Who this is for
             </h2>
-            <p className="text-slate-400 text-base sm:text-lg text-center max-w-2xl mx-auto mb-10">
+            <p className="text-slate-400 text-base md:text-[1.0625rem] text-center max-w-2xl mx-auto mb-10">
               We work best with businesses that are ready to invest in doing things right —
               not just putting up a quick page and hoping for the best.
             </p>
@@ -185,10 +164,10 @@ export default function WorkWithUsPage() {
         {/* What we do */}
         <section className="py-14 md:py-20 border-t border-slate-800/50">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 text-center">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4 text-center">
               What we do
             </h2>
-            <p className="text-slate-400 text-base sm:text-lg text-center max-w-2xl mx-auto mb-12">
+            <p className="text-slate-400 text-base md:text-[1.0625rem] text-center max-w-2xl mx-auto mb-12">
               Our services are structured around three clear areas — each designed to solve
               real problems and deliver measurable results.
             </p>
@@ -196,10 +175,10 @@ export default function WorkWithUsPage() {
               {whatWeDo.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-slate-900/40 border border-slate-800/70 rounded-xl p-6 sm:p-8"
+                  className="bg-slate-900/60 border border-slate-700/60 rounded-xl p-6 sm:p-8"
                 >
                   <h3 className="text-xl font-semibold text-white mb-3">{item.title}</h3>
-                  <p className="text-slate-400 text-sm sm:text-base leading-relaxed">{item.desc}</p>
+                  <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -215,18 +194,18 @@ export default function WorkWithUsPage() {
         </section>
 
         {/* Our process */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-[#0B1020] to-slate-900 border-t border-slate-800/50">
+        <section className="py-14 md:py-20 section-alt border-t border-slate-800/50">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-12 text-center">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-12 text-center">
               Our process
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {process.map((item) => (
                 <div
                   key={item.step}
-                  className="bg-slate-900/40 border border-slate-800/70 rounded-xl p-6"
+                  className="bg-slate-900/60 border border-slate-700/60 rounded-xl p-6"
                 >
-                  <span className="text-3xl font-bold text-blue-400/30 select-none mb-3 block">
+                  <span className="text-3xl font-semibold text-blue-400/30 select-none mb-3 block">
                     {item.step}
                   </span>
                   <h3 className="text-lg font-semibold text-white mb-2">{item.title}</h3>
@@ -240,10 +219,10 @@ export default function WorkWithUsPage() {
         {/* Why Syntra Digital Solutions */}
         <section className="py-14 md:py-20 border-t border-slate-800/50">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 text-center">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4 text-center">
               Why Syntra Digital Solutions
             </h2>
-            <p className="text-slate-400 text-base sm:text-lg text-center max-w-2xl mx-auto mb-12">
+            <p className="text-slate-400 text-base md:text-[1.0625rem] text-center max-w-2xl mx-auto mb-12">
               We combine real technical and operations experience with clean, modern web development.
               Here&rsquo;s what sets us apart.
             </p>
@@ -251,7 +230,7 @@ export default function WorkWithUsPage() {
               {differentiators.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-slate-900/40 border border-slate-800/70 rounded-xl p-6"
+                  className="bg-slate-900/60 border border-slate-700/60 rounded-xl p-6"
                 >
                   <h3 className="text-white font-semibold mb-2">{item.title}</h3>
                   <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
@@ -262,12 +241,12 @@ export default function WorkWithUsPage() {
         </section>
 
         {/* Expected results */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-[#0B1020] to-slate-900 border-t border-slate-800/50">
+        <section className="py-14 md:py-20 section-alt border-t border-slate-800/50">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 text-center">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4 text-center">
               What you can expect
             </h2>
-            <p className="text-slate-400 text-base sm:text-lg text-center max-w-2xl mx-auto mb-10">
+            <p className="text-slate-400 text-base md:text-[1.0625rem] text-center max-w-2xl mx-auto mb-10">
               When you work with Syntra Digital Solutions, you get practical improvements that
               directly impact how your business runs and grows.
             </p>
@@ -285,33 +264,13 @@ export default function WorkWithUsPage() {
         {/* Testimonials */}
         <TestimonialsSection />
 
-        {/* FAQ */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-[#0B1020] to-slate-900 border-t border-slate-800/50">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-12 text-center">
-              Frequently asked questions
-            </h2>
-            <div className="space-y-6 max-w-3xl mx-auto">
-              {faqs.map((faq) => (
-                <div
-                  key={faq.q}
-                  className="border-b border-slate-800/50 pb-6"
-                >
-                  <h3 className="text-white font-semibold text-base sm:text-lg mb-2">{faq.q}</h3>
-                  <p className="text-slate-400 text-sm sm:text-base leading-relaxed">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* CTA */}
         <section className="py-14 md:py-20 border-t border-slate-800/50">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4">
               Ready to get started?
             </h2>
-            <p className="text-slate-400 text-base sm:text-lg mb-10">
+            <p className="text-slate-400 text-base md:text-[1.0625rem] mb-10">
               Start with a free website review to see where you stand — or reach out directly
               and we&rsquo;ll find the right starting point for your business.
             </p>
@@ -326,6 +285,13 @@ export default function WorkWithUsPage() {
                 Or get in touch &rarr;
               </Link>
             </div>
+            <p className="text-slate-400 text-sm mt-8">
+              Have questions?{" "}
+              <Link href="/faq" className="text-blue-400 hover:text-blue-300 transition-colors font-medium">
+                View our frequently asked questions
+              </Link>
+              .
+            </p>
           </div>
         </section>
       </main>
