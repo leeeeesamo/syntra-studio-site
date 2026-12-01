@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
+  { href: "/our-work", label: "Our Work" },
   { href: "/work-with-us", label: "Work With Us" },
   { href: "/pricing", label: "Pricing" },
   { href: "/contact", label: "Contact" },
@@ -63,8 +64,8 @@ export default function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-8">
-          <nav className="flex items-center gap-6 xl:gap-7" aria-label="Primary">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-7">
+          <nav className="flex items-center gap-4 xl:gap-6 2xl:gap-7" aria-label="Primary">
             {NAV_LINKS.map(({ href, label }) => (
               <Link key={href} href={href} className={linkClass(href)}>
                 {label}

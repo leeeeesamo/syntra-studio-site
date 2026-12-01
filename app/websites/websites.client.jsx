@@ -153,7 +153,7 @@ export default function WebsitesClient() {
             >
               <motion.h1
                 variants={fadeInUp}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-8"
+                className="text-3xl md:text-4xl font-semibold tracking-tight mb-8"
               >
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100/90">
                   Services built for stability, clarity, and growth
@@ -162,7 +162,7 @@ export default function WebsitesClient() {
 
               <motion.p
                 variants={fadeInUp}
-                className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed"
+                className="text-base md:text-[1.0625rem] text-slate-300 max-w-3xl mx-auto leading-relaxed"
               >
                 Syntra Digital Solutions offers structured services designed to help service-based businesses clean up operations, build dependable systems, and maintain long-term reliability. Every engagement is grounded in a clear process, realistic scope, and solutions that support day-to-day work.
               </motion.p>
@@ -170,10 +170,10 @@ export default function WebsitesClient() {
           </div>
         </section>
 
-        <section className="section relative overflow-hidden bg-gradient-to-b from-[#0B1020] to-slate-900">
+        <section className="section section-alt relative overflow-hidden">
           <div className="absolute inset-0 -z-10">
             <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-5 [mask-image:linear-gradient(180deg,white,transparent)]" />
-            <div className="absolute inset-0 bg-gradient-to-b from-slate-900/40 via-[#0B1020]/70 to-[#0B1020]/90" />
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-900/40 via-slate-950/70 to-slate-950/90" />
           </div>
 
           <div className="container">
@@ -191,7 +191,7 @@ export default function WebsitesClient() {
           </div>
         </section>
 
-        <section className="section relative overflow-hidden bg-gradient-to-b from-slate-900 to-[#0B1020]">
+        <section className="section relative overflow-hidden">
           <div className="container">
             <SectionHeader
               title="Pricing transparency"
@@ -200,7 +200,7 @@ export default function WebsitesClient() {
           </div>
         </section>
 
-        <section className="section relative overflow-hidden bg-gradient-to-b from-[#0B1020] to-slate-900">
+        <section className="section relative overflow-hidden bg-gradient-to-b from-slate-950 to-slate-900">
           <div className="container">
             <motion.div
               className="text-center max-w-3xl mx-auto"
@@ -210,14 +210,14 @@ export default function WebsitesClient() {
               variants={staggerContainer}
             >
               <motion.h2
-                className="text-3xl sm:text-4xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100/90 mb-6"
+                className="text-2xl sm:text-3xl font-semibold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100/90 mb-6"
                 variants={fadeInUp}
               >
                 Ready to build systems you can rely on?
               </motion.h2>
 
               <motion.p
-                className="text-lg text-slate-400 mb-8"
+                className="text-base md:text-[1.0625rem] text-slate-400 mb-8"
                 variants={fadeInUp}
               >
                 Start with a Systems & Operations Foundation to gain clarity and define the right next steps for your business.

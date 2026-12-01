@@ -10,6 +10,48 @@
 @tailwind utilities;
 
 /* ============================================
+   MANROPE — self-hosted variable font (OFL 1.1)
+=============================================== */
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Metric-adjusted fallback to prevent layout shift while Manrope loads */
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial");
+  ascent-override: 106.45%;
+  descent-override: 29.96%;
+  line-gap-override: 0%;
+  size-adjust: 100.14%;
+}
+
+/* ============================================
+   SORA — self-hosted variable display font for hero H1s (OFL 1.1)
+=============================================== */
+@font-face {
+  font-family: "Sora";
+  src: url("/fonts/sora-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Metric-adjusted fallback to prevent layout shift while Sora loads */
+@font-face {
+  font-family: "Sora Fallback";
+  src: local("Arial");
+  ascent-override: 97%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+  size-adjust: 103%;
+}
+
+/* ============================================
    CSS VARIABLES (Design Tokens)
 =============================================== */
 :root {
@@ -57,6 +99,7 @@
   --bg-secondary: var(--slate-900);
   --bg-tertiary: var(--slate-800);
   --bg-surface: rgba(30, 41, 59, 0.5);
+  --bg-section-alt: #0b1020;
 
   /* Border Colors */
   --border-light: var(--slate-800);
@@ -81,9 +124,10 @@
   --radius-3xl: 1.5rem;
   --radius-full: 9999px;
 
-  /* Typography - Using system fonts for better rendering */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Typography - Manrope (self-hosted variable font, OFL 1.1) */
+  --font-sans: "Manrope", "Manrope Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-display-hero: "Sora", "Sora Fallback", "Manrope", "Manrope Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SF Mono", Monaco, Inconsolata, "Roboto Mono", monospace;
 
   /* Syntra Design System Variables (now BLUE) */
@@ -127,32 +171,22 @@
     text-rendering: optimizeSpeed !important;
   }
 
-  /* Additional fixes for card titles and small text */
-  .text-xl, .text-lg, .text-base, .text-sm {
-    font-weight: 500 !important;
-    letter-spacing: 0.01em !important;
-    transform: translateZ(0) !important;
-    -webkit-transform: translateZ(0) !important;
-    backface-visibility: hidden !important;
-    -webkit-backface-visibility: hidden !important;
-  }
-
   /* Typography */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold leading-tight tracking-tight text-slate-50;
+    @apply font-display font-semibold leading-tight tracking-tight text-slate-50;
     @apply mb-4;
   }
 
-  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
-  h2 { @apply text-3xl md:text-4xl lg:text-5xl; }
-  h3 { @apply text-2xl md:text-3xl lg:text-4xl; }
-  h4 { @apply text-xl md:text-2xl; }
-  h5 { @apply text-lg md:text-xl; }
-  h6 { @apply text-base md:text-lg; }
+  h1 { @apply text-3xl md:text-4xl lg:text-[2.5rem]; }
+  h2 { @apply text-2xl md:text-3xl; }
+  h3 { @apply text-[1.1875rem] md:text-[1.375rem]; }
+  h4 { @apply text-lg md:text-xl; }
+  h5 { @apply text-base md:text-lg; }
+  h6 { @apply text-sm md:text-base; }
 
   p {
     @apply text-slate-300 leading-relaxed mb-4;
-    @apply text-base md:text-lg;
+    @apply text-base;
   }
 
   /* ✅ IMPORTANT CHANGE:
@@ -178,8 +212,8 @@
 
   /* Buttons (left as-is to avoid breaking existing styles) */
   .btn {
-    @apply inline-flex items-center justify-center font-medium rounded-full;
-    @apply px-6 py-3 text-base leading-6;
+    @apply inline-flex items-center justify-center font-semibold rounded-full;
+    @apply px-6 py-3 text-sm leading-6;
     @apply transition-all duration-200 ease-in-out;
     @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900;
     @apply disabled:opacity-50 disabled:cursor-not-allowed;
@@ -206,10 +240,49 @@
 
   /* Cards */
   .card {
-    @apply backdrop-blur-sm border border-white/10 rounded-2xl;
+    @apply backdrop-blur-sm border border-white/15 rounded-2xl;
     background-color: var(--syntra-surface);
     @apply transition-all duration-300;
     @apply hover:border-blue-500/30 hover:shadow-lg hover:shadow-blue-500/10;
+  }
+
+  /* ============================================
+     TYPOGRAPHY TOKENS — hero & supporting scale
+     Plain CSS (not @apply font-size utilities) so responsive
+     font-size utilities cannot override line-height.
+  ================================================ */
+  .type-hero-home,
+  .type-hero-page,
+  .type-hero-legal {
+    font-family: var(--font-display-hero);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .type-hero-home { font-size: 2.25rem; line-height: 1.2; }
+  .type-hero-page { font-size: 1.875rem; line-height: 1.2; }
+  .type-hero-legal { font-size: 1.75rem; line-height: 1.2; }
+
+  .type-hero-sub {
+    font-size: 1rem;
+    line-height: 1.625;
+    color: var(--slate-300);
+  }
+
+  @media (min-width: 640px) {
+    .type-hero-legal { font-size: 1.875rem; }
+  }
+
+  @media (min-width: 768px) {
+    .type-hero-home { font-size: 3rem; line-height: 1.15; }
+    .type-hero-page { font-size: 2.875rem; }
+    .type-hero-legal { line-height: 1.18; }
+    .type-hero-sub { font-size: 1.125rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .type-hero-home { font-size: 3.625rem; }
+    .type-hero-legal { font-size: 2.375rem; }
   }
 
   /* Utility Classes */
@@ -222,6 +295,16 @@
     @apply py-14 md:py-16 lg:py-20 relative overflow-hidden;
   }
 
+  /* Alternate section surface — deep navy band for clear section separation */
+  .section-alt {
+    background-color: var(--bg-section-alt);
+  }
+
+  /* Subtle top divider used on stacked content sections */
+  .section-line {
+    @apply border-t border-slate-800/50;
+  }
+
   /* Slightly tighter header spacing */
   .section-header {
     @apply max-w-3xl mx-auto text-center mb-12;
@@ -229,7 +312,7 @@
 
   /* Title style (blue-tinted instead of emerald) */
   .section-title {
-    @apply text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100/90;
+    @apply text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100/90;
     @apply mb-4;
   }
 
@@ -243,7 +326,7 @@
 
   /* Consistent card spacing */
   .card {
-    @apply backdrop-blur-sm border border-white/10 rounded-2xl;
+    @apply backdrop-blur-sm border border-white/15 rounded-2xl;
     background-color: var(--syntra-surface);
     @apply transition-all duration-300;
     @apply hover:border-blue-500/30 hover:shadow-lg hover:shadow-blue-500/10;
@@ -252,8 +335,8 @@
 
   /* Consistent button styles */
   .btn {
-    @apply inline-flex items-center justify-center font-medium rounded-full;
-    @apply px-6 py-3 text-base leading-6;
+    @apply inline-flex items-center justify-center font-semibold rounded-full;
+    @apply px-6 py-3 text-sm leading-6;
     @apply transition-all duration-300 ease-in-out;
     @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-blue-500;
     @apply disabled:opacity-50 disabled:cursor-not-allowed;
@@ -417,8 +500,10 @@
    BUTTONS
 =============================================== */
 .btn-primary {
-  @apply inline-flex items-center justify-center font-medium rounded-full;
+  @apply inline-flex items-center justify-center font-semibold rounded-full;
   padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: #ffffff;
   background: linear-gradient(to right, var(--syntra-gradient-start), var(--syntra-gradient-end));
   transition: opacity 0.2s ease;
@@ -430,9 +515,9 @@
 
 /* Compact header CTA — sized for the navigation bar */
 .nav-cta {
-  @apply inline-flex items-center justify-center font-medium rounded-full whitespace-nowrap;
+  @apply inline-flex items-center justify-center font-semibold rounded-full whitespace-nowrap;
   padding: 0.45rem 1rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.25rem;
   color: #ffffff;
   background: linear-gradient(to right, var(--syntra-gradient-start), var(--syntra-gradient-end));
@@ -447,8 +532,10 @@
 }
 
 .btn-outline {
-  @apply inline-flex items-center justify-center font-medium rounded-full;
+  @apply inline-flex items-center justify-center font-semibold rounded-full;
   padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   border: 1px solid var(--syntra-border-soft);
   color: var(--syntra-text-main);
   background: transparent;
@@ -604,6 +691,42 @@ textarea:focus {
 }
 
 .legal-inline-link {
+  @apply text-blue-300 underline underline-offset-4 hover:text-blue-200;
+}
+
+/* ============================================
+   LEGAL DOCUMENT (corporate document layout)
+=============================================== */
+.legal-doc p {
+  @apply text-slate-300 text-base md:text-[1.0625rem] leading-relaxed;
+}
+
+.legal-doc ul {
+  @apply mt-2 space-y-2.5 pl-1;
+  list-style: none;
+}
+
+.legal-doc ul > li {
+  @apply relative pl-6 text-slate-300 text-base md:text-[1.0625rem] leading-relaxed;
+}
+
+.legal-doc ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--brand-blue-500);
+  opacity: 0.7;
+}
+
+.legal-doc strong {
+  @apply text-white font-semibold;
+}
+
+.legal-doc a {
   @apply text-blue-300 underline underline-offset-4 hover:text-blue-200;
 }
 

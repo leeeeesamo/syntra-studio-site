@@ -38,7 +38,7 @@ export default function WhoWeBuildForSection() {
               <motion.li
                 key={item}
                 variants={fadeInUp}
-                className="flex items-start gap-3 text-slate-300 text-base bg-slate-900/40 border border-slate-800/70 rounded-xl p-4"
+                className="flex items-start gap-3 text-slate-300 text-base bg-slate-900/60 border border-slate-700/60 rounded-xl p-4"
               >
                 <CheckCircle2 className="h-5 w-5 text-blue-400 mt-0.5 flex-shrink-0" />
                 <span>{item}</span>

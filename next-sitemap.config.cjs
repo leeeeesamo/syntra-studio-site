@@ -5,6 +5,7 @@ const SITE_PAGES = {
   '/':                    { changefreq: 'weekly',  priority: 1.0 },
   '/services':            { changefreq: 'monthly', priority: 0.9 },
   '/work-with-us':        { changefreq: 'monthly', priority: 0.9 },
+  '/our-work':            { changefreq: 'monthly', priority: 0.8 },
   '/pricing':             { changefreq: 'monthly', priority: 0.8 },
   '/about':               { changefreq: 'monthly', priority: 0.8 },
   '/case-studies/saxon':   { changefreq: 'monthly', priority: 0.7 },

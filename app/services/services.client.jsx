@@ -82,14 +82,16 @@ export default function ServicesClient() {
       <main className="overflow-hidden">
         {/* Hero */}
         <MiniHero
-          variant="neon-nodes"
+          variant="network"
           title="Practical websites and tools that support your business"
+          accent="that support your business"
+          breakBefore="that support your business"
           subtitle="We help service businesses improve how their website and internal tools function day-to-day — so you spend less time on busywork and more time on the work that matters."
           position="center 55%"
         />
 
         {/* What we help you improve */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-[#0B1020] to-slate-900 border-t border-slate-800/50">
+        <section className="py-14 md:py-20 section-alt border-t border-slate-800/50">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial="hidden"
@@ -99,13 +101,13 @@ export default function ServicesClient() {
             >
               <motion.h2
                 variants={fadeInUp}
-                className="text-2xl sm:text-3xl font-bold text-white mb-4 text-center"
+                className="text-2xl sm:text-3xl font-semibold text-white mb-4 text-center"
               >
                 What we help you improve
               </motion.h2>
               <motion.p
                 variants={fadeInUp}
-                className="text-slate-400 text-base sm:text-lg text-center max-w-2xl mx-auto mb-12"
+                className="text-slate-400 text-base md:text-[1.0625rem] text-center max-w-2xl mx-auto mb-12"
               >
                 Every engagement is focused on practical outcomes that make your business easier to run and more effective online.
               </motion.p>
@@ -116,7 +118,7 @@ export default function ServicesClient() {
                 {outcomes.map((item) => (
                   <div
                     key={item.title}
-                    className="bg-slate-900/40 border border-slate-800/70 rounded-xl p-6"
+                    className="bg-slate-900/60 border border-slate-700/60 rounded-xl p-6"
                   >
                     <h3 className="text-white font-semibold mb-2">{item.title}</h3>
                     <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
@@ -138,13 +140,13 @@ export default function ServicesClient() {
             >
               <motion.h2
                 variants={fadeInUp}
-                className="text-2xl sm:text-3xl font-bold text-white mb-4 text-center"
+                className="text-2xl sm:text-3xl font-semibold text-white mb-4 text-center"
               >
                 Core service areas
               </motion.h2>
               <motion.p
                 variants={fadeInUp}
-                className="text-slate-400 text-base sm:text-lg text-center max-w-2xl mx-auto mb-12"
+                className="text-slate-400 text-base md:text-[1.0625rem] text-center max-w-2xl mx-auto mb-12"
               >
                 Our services are structured around three clear phases — so you always know where you are and what comes next.
               </motion.p>
@@ -157,15 +159,15 @@ export default function ServicesClient() {
                     whileInView="show"
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-slate-900/40 border border-slate-800/70 rounded-xl p-6 sm:p-8"
+                    className="bg-slate-900/60 border border-slate-700/60 rounded-xl p-6 sm:p-8"
                   >
                     <div className="flex flex-col md:flex-row md:gap-10">
                       <div className="md:flex-1 mb-4 md:mb-0">
                         <h3 className="text-xl font-semibold text-white mb-3">{area.title}</h3>
-                        <p className="text-slate-400 text-sm sm:text-base leading-relaxed">{area.description}</p>
+                        <p className="text-slate-400 text-sm leading-relaxed">{area.description}</p>
                       </div>
                       <div className="md:w-64 flex-shrink-0">
-                        <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-3">Includes</p>
+                        <p className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-3">Includes</p>
                         <ul className="space-y-2">
                           {area.includes.map((item) => (
                             <li key={item} className="flex items-start gap-2 text-slate-300 text-sm">
@@ -192,7 +194,7 @@ export default function ServicesClient() {
         </section>
 
         {/* How it works */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-[#0B1020] to-slate-900 border-t border-slate-800/50">
+        <section className="py-14 md:py-20 section-alt border-t border-slate-800/50">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial="hidden"
@@ -202,7 +204,7 @@ export default function ServicesClient() {
             >
               <motion.h2
                 variants={fadeInUp}
-                className="text-2xl sm:text-3xl font-bold text-white mb-12 text-center"
+                className="text-2xl sm:text-3xl font-semibold text-white mb-12 text-center"
               >
                 How it works
               </motion.h2>
@@ -215,9 +217,9 @@ export default function ServicesClient() {
                     whileInView="show"
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-slate-900/40 border border-slate-800/70 rounded-xl p-6"
+                    className="bg-slate-900/60 border border-slate-700/60 rounded-xl p-6"
                   >
-                    <span className="text-3xl font-bold text-blue-400/30 select-none mb-3 block">
+                    <span className="text-3xl font-semibold text-blue-400/30 select-none mb-3 block">
                       {item.step}
                     </span>
                     <h3 className="text-lg font-semibold text-white mb-2">{item.title}</h3>
@@ -240,13 +242,13 @@ export default function ServicesClient() {
             >
               <motion.h2
                 variants={fadeInUp}
-                className="text-2xl sm:text-3xl font-bold text-white mb-4 text-center"
+                className="text-2xl sm:text-3xl font-semibold text-white mb-4 text-center"
               >
                 What support can include
               </motion.h2>
               <motion.p
                 variants={fadeInUp}
-                className="text-slate-400 text-base sm:text-lg text-center max-w-2xl mx-auto mb-12"
+                className="text-slate-400 text-base md:text-[1.0625rem] text-center max-w-2xl mx-auto mb-12"
               >
                 Every business is different. Here are examples of the kinds of work we handle across our service areas.
               </motion.p>
@@ -257,7 +259,7 @@ export default function ServicesClient() {
                 {supportExamples.map((item) => (
                   <div
                     key={item}
-                    className="bg-slate-900/40 border border-slate-800/70 rounded-lg px-4 py-3 text-center"
+                    className="bg-slate-900/60 border border-slate-700/60 rounded-lg px-4 py-3 text-center"
                   >
                     <p className="text-slate-300 text-sm">{item}</p>
                   </div>
@@ -268,7 +270,7 @@ export default function ServicesClient() {
         </section>
 
         {/* CTA */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-[#0B1020] to-slate-900 border-t border-slate-800/50">
+        <section className="py-14 md:py-20 section-alt border-t border-slate-800/50">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial="hidden"
@@ -277,14 +279,14 @@ export default function ServicesClient() {
               variants={staggerContainer}
             >
               <motion.h2
-                className="text-2xl sm:text-3xl font-bold text-white mb-4"
+                className="text-2xl sm:text-3xl font-semibold text-white mb-4"
                 variants={fadeInUp}
               >
                 Ready to improve how your business runs online?
               </motion.h2>
 
               <motion.p
-                className="text-slate-400 text-base sm:text-lg mb-10"
+                className="text-slate-400 text-base md:text-[1.0625rem] mb-10"
                 variants={fadeInUp}
               >
                 Start with a free website review or get in touch to talk about your goals.

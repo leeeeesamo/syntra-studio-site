@@ -17,20 +17,21 @@ export default function ContactPage() {
       <main className="overflow-hidden">
         {/* Hero Section */}
         <MiniHero
-          variant="neon-middle"
+          variant="network"
           title="Get in Touch"
           titleAccent="— Let's Start a Conversation"
+          accentSecondary
           subtitle="Share what you're working on — we'll reply with ways Syntra can help."
           position="center 65%"
         />
         
         <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
           {/* Free Consultation */}
-          <div className="max-w-3xl mx-auto mb-12 rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-6 sm:p-10 text-center">
+          <div className="max-w-3xl mx-auto mb-12 rounded-2xl border border-slate-700/60 bg-slate-900/60 backdrop-blur-sm p-6 sm:p-10 text-center">
             <span className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs sm:text-sm font-medium uppercase tracking-wider mb-5">
               Free Consultation
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4">
               Ready to launch a new website, improve your existing one, or explore digital solutions for your business?
             </h2>
             <p className="text-slate-300 leading-relaxed mb-3">
@@ -50,7 +51,16 @@ export default function ContactPage() {
             >
               Schedule a Free Consultation
             </a>
-            <p className="text-sm text-slate-500 mt-4">30 minutes &middot; Free &middot; No obligation</p>
+            <p className="text-sm text-slate-400 mt-4">30 minutes &middot; Free &middot; No obligation</p>
+          </div>
+
+          <div className="mb-8 text-center">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-3">
+              Or send us a message
+            </h2>
+            <p className="text-base md:text-[1.0625rem] text-slate-400 max-w-2xl mx-auto leading-relaxed">
+              Tell us about your business and what you&rsquo;re trying to improve — we&rsquo;ll get back to you.
+            </p>
           </div>
 
           <ContactForm />
@@ -76,7 +86,7 @@ export default function ContactPage() {
                 Chat on WhatsApp
               </a>
             </div>
-            <p className="text-xs text-slate-500 mt-5">
+            <p className="text-xs text-slate-400 mt-5">
               WhatsApp: (205) 473-6785
             </p>
           </div>
